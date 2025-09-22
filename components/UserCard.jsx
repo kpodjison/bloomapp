@@ -2,8 +2,7 @@ import { GlobeIcon, PhoneIcon } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 
-const UserCard = () => {
-    
+const UserCard = ({ user }) => {
   return (
     <div className="my-2 w-60">
       <div className="bg-white rounded overflow-hidden shadow-lg">
@@ -22,10 +21,12 @@ const UserCard = () => {
               d="M172 120a44 44 0 1 1-44-44a44 44 0 0 1 44 44Zm60 8A104 104 0 1 1 128 24a104.2 104.2 0 0 1 104 104Zm-16 0a88 88 0 1 0-153.8 58.4a81.3 81.3 0 0 1 24.5-23a59.7 59.7 0 0 0 82.6 0a81.3 81.3 0 0 1 24.5 23A87.6 87.6 0 0 0 216 128Z"
             ></path>
           </svg>
-          <p className="pt-2 text-lg font-semibold text-gray-50">John Doe</p>
-          <p className="text-sm text-gray-100">John@Doe.com</p>
+          <p className="pt-2 text-lg font-semibold text-gray-50">
+            {user?.name}
+          </p>
+          <p className="text-sm text-gray-100">{user?.email}</p>
           <div className="mt-5">
-            <a className="border rounded-full py-2 px-4 text-xs font-semibold text-gray-100 cursor-pointer">
+            <a className="border rounded-full py-2 px-4 text-xs font-semibold text-gray-100 cursor-pointer" href="/user/123">
               View Details
             </a>
           </div>
@@ -40,7 +41,7 @@ const UserCard = () => {
               <p className="text-sm font-medium text-gray-800 leading-none">
                 Phone
               </p>
-              <p className="text-xs text-gray-500">View your campaigns</p>
+              <p className="text-xs text-gray-500">{user?.phone}</p>
             </div>
           </div>
 
@@ -52,7 +53,7 @@ const UserCard = () => {
               <p className="text-sm font-medium text-gray-800 leading-none">
                 Website
               </p>
-              <p className="text-xs text-gray-500">View your last donations</p>
+              <p className="text-xs text-gray-500">{user?.website}</p>
             </div>
           </div>
         </div>
