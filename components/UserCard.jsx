@@ -1,8 +1,17 @@
+"use client";
+import { setUserDetails } from "@/redux/features/auth/authSlice";
 import { GlobeIcon, PhoneIcon } from "lucide-react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import React from "react";
+import { useDispatch, useSelector } from "react-redux";
 
 const UserCard = ({ user }) => {
+    const router = useRouter();
+  const dispatch = useDispatch();
+  const handleButton = () => {
+      dispatch(setUserDetails(user));
+      router.push( `/user-view`)
+  };
   return (
     <div className="my-2 w-60">
       <div className="bg-white rounded overflow-hidden shadow-lg">
@@ -26,9 +35,9 @@ const UserCard = ({ user }) => {
           </p>
           <p className="text-sm text-gray-100">{user?.email}</p>
           <div className="mt-5">
-            <a className="border rounded-full py-2 px-4 text-xs font-semibold text-gray-100 cursor-pointer" href="/user/123">
+            <button className="border rounded-full py-2 px-4 text-xs font-semibold text-gray-100 cursor-pointer" onClick={handleButton}>
               View Details
-            </a>
+            </button>
           </div>
         </div>
 
