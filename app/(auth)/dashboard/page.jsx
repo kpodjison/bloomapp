@@ -8,9 +8,11 @@ import { useDispatch, useSelector } from "react-redux";
 const page = () => {
   const { phone, email, users } = useSelector((state) => state.auth);
   const dispatch = useDispatch();
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     const fetchUsers = async () => {
+      setLoading(true);
       try {
         const res = await axios.get(
           "https://jsonplaceholder.typicode.com/users"
@@ -18,7 +20,9 @@ const page = () => {
         // console.log(res?.data);
         if (!res?.data) return;
         dispatch(setUsers(res.data));
+        setLoading(false);
       } catch (error) {
+        setLoading(false);
         console.error(error?.response || error);
       }
     };
@@ -28,12 +32,15 @@ const page = () => {
 
   return (
     <div className="container mx-auto py-5 flex justify-center sm:flex-none">
-      {phone}
-      <div className="grid grid-cols-1 sm:grid-cols-5 gap-6 px-6">
-        {users?.map((user, index) => (
-          <UserCard user={user} key={index} />
-        ))}
-      </div>
+      {loading ? (
+        <p className="text-lg font-medium">Loading users...</p>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-5 gap-6 px-6">
+          {users?.map((user, index) => (
+            <UserCard user={user} key={index} />
+          ))}
+        </div>
+      )}
     </div>
   );
 };

@@ -31,6 +31,7 @@ const LoginForm = () => {
       return;
     }
     if (user?.phone === "+254712345678") {
+      localStorage.setItem("authBloomUser", JSON.stringify(user));
       router.replace("/dashboard");
     } else {
       setError("Invalid phone number");
