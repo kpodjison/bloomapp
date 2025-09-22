@@ -1,4 +1,5 @@
 "use client";
+import GlobalLoader from "@/components/GlobalLoader";
 import UserCard from "@/components/UserCard";
 import { setUsers } from "@/redux/features/auth/authSlice";
 import axios from "axios";
@@ -33,7 +34,7 @@ const page = () => {
   return (
     <div className="container mx-auto py-5 flex justify-center sm:flex-none">
       {loading ? (
-        <p className="text-lg font-medium">Loading users...</p>
+        <GlobalLoader />
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-5 gap-6 px-6">
           {users?.map((user, index) => (

@@ -1,4 +1,5 @@
 "use client";
+import GlobalLoader from "@/components/GlobalLoader";
 import LoginForm from "@/components/LoginForm";
 import { login } from "@/redux/features/auth/authSlice";
 import { useRouter } from "next/navigation";
@@ -22,7 +23,7 @@ export default function Home() {
   }, [router, dispatch]);
 
   if (!userAuth) {
-    return <p>Loading...</p>;
+    return <GlobalLoader />;
   }
 
   return (

@@ -1,5 +1,6 @@
 "use client";
 
+import GlobalLoader from "@/components/GlobalLoader";
 import { login } from "@/redux/features/auth/authSlice";
 import { useRouter } from "next/navigation";
 import React, { useEffect } from "react";
@@ -22,7 +23,7 @@ const Layout = ({ children }) => {
   }, [router, dispatch]);
 
   if (!userAuth?.phone) {
-    return <p>Loading...</p>; 
+    return <GlobalLoader />; 
   }
 
   return <div>{children}</div>;
